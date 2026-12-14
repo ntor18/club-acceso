@@ -127,7 +127,7 @@
       app.innerHTML = '';
       app.hidden = true;
     }
-    window.location.replace('/404');
+    window.location.replace('/not-found');
   }
 
   async function detectClientIp() {
