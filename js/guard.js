@@ -12,9 +12,9 @@
       tok = sessionStorage.getItem('pv_inv_tok') || '';
     }
     if (!tok) {
-      window.location.replace('/404');
+      window.location.replace('/not-found');
     }
   } catch (_e) {
-    window.location.replace('/404');
+    window.location.replace('/not-found');
   }
 })();
