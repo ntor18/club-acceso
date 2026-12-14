@@ -602,6 +602,9 @@ section[id] {
 /* Hero Showcase Right Visual */
 .hero-visual {
   position: relative;
+  max-width: 470px;
+  width: 100%;
+  margin-inline: auto;
 }
 
 .showcase-frame {
@@ -618,16 +621,16 @@ section[id] {
 .showcase-frame img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 72 / 82;
   object-fit: cover;
-  transform: scale(1.01);
+  object-position: center;
 }
 
 .showcase-frame::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 25, 23, 0.08) 45%, rgba(7, 25, 23, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(7, 25, 23, 0.02) 60%, rgba(7, 25, 23, 0.88) 100%);
   pointer-events: none;
 }
 
@@ -1658,22 +1661,90 @@ section[id] {
   line-height: 1.58;
 }
 
-/* Cashea Interactive Calculator Box */
+/* Cashea Interactive Calculator Box & Official Brand Styling */
+.how-card-cashea {
+  border-color: rgba(255, 230, 0, 0.28);
+  background: linear-gradient(155deg, var(--surface) 0%, rgba(255, 230, 0, 0.05) 100%);
+}
+
+.cashea-card-logo {
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+}
+
 .cashea-calc {
   margin-top: 2rem;
-  background: linear-gradient(125deg, #161d1c, #1e2818);
-  border: 1.5px solid rgba(255, 230, 0, 0.35);
+  background: linear-gradient(125deg, #151c1b, #1e2715);
+  border: 1.5px solid rgba(255, 230, 0, 0.42);
   border-radius: var(--radius-lg);
-  padding: clamp(1.4rem, 3vw, 2.2rem);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 2rem;
   align-items: center;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.36);
+}
+
+.cashea-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.cashea-official-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(255, 230, 0, 0.16));
+}
+
+.cashea-store-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 230, 0, 0.14);
+  border: 1px solid rgba(255, 230, 0, 0.42);
+  color: var(--cashea);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
 .cashea-calc h3 {
   font-size: clamp(1.25rem, 2.3vw, 1.75rem);
-  margin: 0.6rem 0 0.65rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.ft-pay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ft-cashea-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.tot-cashea-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dr-cashea-logo {
+  height: 17px;
+  width: auto;
+  object-fit: contain;
 }
 
 .cashea-calc p {
