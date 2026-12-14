@@ -112,7 +112,7 @@
     return { token: '', freshClick: false };
   }
 
-  function lockScreen(title, desc) {
+  function lockScreen() {
     clearInterval(heartbeatTimer);
     clearInterval(revCheckTimer);
     SESSION_MASTER_BYTES = null;
@@ -120,21 +120,14 @@
     BlobRegistry.forEach(u => { try { URL.revokeObjectURL(u); } catch (_e) {} });
     BlobRegistry = [];
     MEDIA_URLS = {};
+    try { sessionStorage.removeItem('pv_inv_tok'); } catch (_e) {}
 
     const app = $('#storeApp');
     if (app) {
       app.innerHTML = '';
       app.hidden = true;
     }
-    document.title = 'Catálogo Privado · Acceso Exclusivo';
-    document.body.classList.add('locked');
-    const gate = $('#accessGate');
-    if (gate) {
-      gate.hidden = false;
-      $('#gateIcon')?.classList.add('denied');
-      $('#gateTitle').textContent = title;
-      $('#gateDesc').textContent = desc;
-    }
+    window.location.replace('/404');
   }
 
   async function detectClientIp() {
@@ -297,20 +290,14 @@
   async function boot() {
     const { token, freshClick } = extractPersonalToken();
     if (!token) {
-      lockScreen(
-        'Enlace Privado Requerido',
-        'Este catálogo es de acceso exclusivo mediante invitación personal. Ingresa únicamente desde el enlace único que te enviamos por nuestro chat oficial.'
-      );
+      lockScreen();
       return;
     }
 
     const unwrapped = await unwrapPersonalToken(token);
     if (!unwrapped) {
       try { sessionStorage.removeItem('pv_inv_tok'); } catch (_e) {}
-      lockScreen(
-        'Enlace No Válido',
-        'El enlace utilizado está incompleto o es incorrecto. Solicita tu enlace personal actualizado por nuestro chat oficial.'
-      );
+      lockScreen();
       return;
     }
 
@@ -327,10 +314,7 @@
       const blockReason = await isRevokedOrBlocked(acDoc, ACTIVE_ID_SALT, unwrapped.clientId, CLIENT_IP);
       if (blockReason) {
         try { sessionStorage.removeItem('pv_inv_tok'); } catch (_e) {}
-        lockScreen(
-          'Acceso Revocado',
-          'Esta invitación personal ya no se encuentra activa. Comunícate por nuestro canal oficial si necesitas un enlace nuevo.'
-        );
+        lockScreen();
         return;
       }
 
@@ -363,16 +347,13 @@
           const status = await isRevokedOrBlocked(freshAc, ACTIVE_ID_SALT, ACTIVE_CLIENT_ID, CLIENT_IP);
           if (status) {
             try { sessionStorage.removeItem('pv_inv_tok'); } catch (_e) {}
-            lockScreen('Acceso Revocado', 'Tu sesión privada ha finalizado.');
+            lockScreen();
           }
         } catch (_e) {}
       }, 45000);
     } catch (_err) {
       try { sessionStorage.removeItem('pv_inv_tok'); } catch (_e) {}
-      lockScreen(
-        'Enlace No Válido o Expirado',
-        'No se pudo validar tu invitación criptográfica. Solicita tu enlace único actualizado por nuestro chat oficial.'
-      );
+      lockScreen();
     }
   }
 
