@@ -392,7 +392,7 @@
     const gate = $('#accessGate');
     if (gate) gate.hidden = true;
     document.body.classList.remove('locked');
-    document.title = `${VAULT_DATA.brandName} · Catálogo Privado`;
+    document.title = `${VAULT_DATA.brandName} · Suplementos Deportivos`;
 
     const CATS = {
       proteina: 'Proteínas',
@@ -426,6 +426,7 @@
     const STACKS = VAULT_DATA.stacks || {};
     const FAQS = VAULT_DATA.faq || [];
     const SVGS = VAULT_DATA.svgs || {};
+    const CASHEA_LOGO_URL = VAULT_DATA.casheaLogo ? dataUriToBlobUrl(VAULT_DATA.casheaLogo) : '';
 
     const app = $('#storeApp');
     app.hidden = false;
@@ -481,8 +482,7 @@
           <div class="wrap hero-grid">
             <div class="hero-copy">
               <div class="hero-badges-top">
-                <span class="eyebrow">Atención Privada · Invitación #${esc(ACTIVE_CLIENT_ID)}</span>
-                <a href="#comprar" class="pill-cashea">⚡ Cashea en Tienda Física</a>
+                <span class="eyebrow">Suplementos Deportivos · Mayor y Detal${CONFIG.city ? ' · ' + esc(CONFIG.city) : ''}</span>
               </div>
               <h1 class="display">
                 <span class="line">Tu</span>
@@ -509,7 +509,7 @@
                 </div>
                 <div class="trust-card">
                   <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
-                  <div><b>Cashea (En Tienda) y BCV</b><span>Cashea presencial · Pago Móvil BCV</span></div>
+                  <div><b>Pagos a Tasa BCV</b><span>Pago Móvil BCV · Divisas · Tienda física</span></div>
                 </div>
               </div>
             </div>
@@ -517,7 +517,7 @@
             <div class="hero-visual">
               <span class="hero-floating-badge">✓ 100% Originales Sellados</span>
               <div class="showcase-frame" style="min-height:320px">
-                <img id="heroShowcaseImg" alt="Suplementos Originales" width="960" height="720" hidden>
+                <img id="heroShowcaseImg" alt="Suplementos Originales en Tienda" width="720" height="820" hidden>
                 <div class="showcase-caption">
                   <span class="float-chip"><b>${PRODUCTS.length}+</b> suplementos en stock real</span>
                   <span class="float-chip">Asesoría <b>1 a 1 Gratis</b></span>
@@ -607,14 +607,17 @@
               <article class="how-card"><div class="how-top"><span class="how-num">PASO 01 · TIENDA</span><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Tienda en ${esc(CONFIG.pickup || '')}</h3><p>Compra o retira tu pedido directamente en nuestra sede física${CONFIG.city ? ' en ' + esc(CONFIG.city) : ''}.</p></article>
               <article class="how-card"><div class="how-top"><span class="how-num">PASO 02 · DELIVERY</span><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h3l3-7h4l2 7M12 10 10 6H7"/></svg></div><h3>Delivery Express</h3><p>Despacho el mismo día en ${esc(CONFIG.deliveryZone || '')}.</p></article>
               <article class="how-card"><div class="how-top"><span class="how-num">PASO 03 · NACIONAL</span><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><h3>Envíos a Todo el País</h3><p>Despachamos por <strong>MRW, Zoom o Tealca</strong> a toda Venezuela con guía de rastreo.</p></article>
-              <article class="how-card"><div class="how-top"><span class="how-num">PASO 04 · PAGOS</span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>Cashea en Tienda y BCV</h3><p>Delivery/envíos con Divisas o Pago Móvil BCV. <strong>Cashea es exclusivo pagando directo en nuestra tienda física.</strong></p></article>
+              <article class="how-card how-card-cashea"><div class="how-top"><span class="how-num">PASO 04 · PAGOS</span>${CASHEA_LOGO_URL ? `<img class="cashea-card-logo" src="${CASHEA_LOGO_URL}" alt="Cashea" width="112" height="28">` : `<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>`}</div><h3>Divisas, BCV y Cashea en Tienda</h3><p>Delivery y envíos con Divisas o Pago Móvil BCV. <strong>Cashea es exclusivo pagando directo en nuestra tienda física.</strong></p></article>
             </div>
 
             <div class="cashea-calc">
-              <div>
-                <span class="pill-cashea">⚡ Simulador Cashea · Exclusivo en Tienda Física</span>
-                <h3 class="display">Calcula tus cuotas para comprar en tienda</h3>
-                <p>El pago con Cashea se realiza <strong>únicamente de forma presencial directo en nuestra tienda física (${esc(CONFIG.pickup || '')})</strong>. Simula tu inicial y tus 3 cuotas cada 14 días.</p>
+              <div class="cashea-brand-col">
+                <div class="cashea-brand-head">
+                  ${CASHEA_LOGO_URL ? `<img class="cashea-official-logo" src="${CASHEA_LOGO_URL}" alt="Cashea" width="184" height="46">` : ''}
+                  <span class="cashea-store-tag">Exclusivo en Tienda Física</span>
+                </div>
+                <h3 class="display">Compra en nuestra tienda física con Cashea</h3>
+                <p>El pago con Cashea se realiza <strong>únicamente de forma presencial directo en nuestra tienda física (${esc(CONFIG.pickup || '')})</strong>. Simula tu inicial y tus 3 cuotas sin interés cada 14 días.</p>
               </div>
               <div class="cashea-controls">
                 <div class="cashea-inputs">
@@ -678,8 +681,8 @@
       <footer>
         <div class="wrap">
           <div class="ft-bottom" style="border-top:0;padding-top:0">
-            <span>© ${new Date().getFullYear()} ${esc(VAULT_DATA.brandName)} · Invitación personal #${esc(ACTIVE_CLIENT_ID)}</span>
-            <span>Suplementos 100% originales · Los suplementos no sustituyen una alimentación balanceada.</span>
+            <span>© ${new Date().getFullYear()} ${esc(VAULT_DATA.brandName)}. Todos los derechos reservados.</span>
+            <span class="ft-pay-badge">${CASHEA_LOGO_URL ? `<img src="${CASHEA_LOGO_URL}" alt="Cashea" class="ft-cashea-logo" width="88" height="22"> <span>en tienda física ·</span> ` : ''}Suplementos 100% originales</span>
           </div>
         </div>
       </footer>
@@ -689,7 +692,7 @@
       <div class="overlay" id="overlay"></div>
 
       <aside class="drawer" id="drawer">
-        <div class="dr-head"><div><h3>Mi Lista de Pedido</h3><small>Invitación #${esc(ACTIVE_CLIENT_ID)} · Atención directa</small></div><button type="button" class="close-x" data-close>×</button></div>
+        <div class="dr-head"><div><h3>Mi Lista de Pedido</h3><small>Cotiza tu pedido directo por WhatsApp</small></div><button type="button" class="close-x" data-close>×</button></div>
         <div class="dr-list" id="drList"></div>
         <div class="dr-foot">
           <div class="dr-totals" id="drTotals" hidden></div>
@@ -813,7 +816,7 @@
         return;
       }
 
-      const finalMsg = `${rawMsg}\n\nRef. cliente: #${ACTIVE_CLIENT_ID}`;
+      const finalMsg = rawMsg;
       await sendEncryptedTelemetry('wa_contact', {
         context: contextType,
         phone: '+' + normPh,
@@ -1069,7 +1072,7 @@
       totEl.innerHTML = `
         <div class="tot-row main"><span>Total estimado</span><b>${fmtUSD(T.sum)}</b></div>
         <div class="tot-row sub"><span>Equivalente BCV (Bs. ${nf2(bcvRate)}/$)</span><b>Bs. ${nf2(T.sum * bcvRate)}</b></div>
-        ${payVal.includes('Cashea') ? `<div class="tot-cashea"><span>⚡ Cashea (directo en tienda):</span><b>Inicial ${fmtUSD(ini)} + 3x ${fmtUSD(quo)}</b></div>` : ''}
+        ${payVal.includes('Cashea') ? `<div class="tot-cashea"><span class="tot-cashea-lbl">${CASHEA_LOGO_URL ? `<img src="${CASHEA_LOGO_URL}" alt="Cashea" class="dr-cashea-logo" width="76" height="19">` : 'Cashea'} (en tienda):</span><b>Inicial ${fmtUSD(ini)} + 3x ${fmtUSD(quo)}</b></div>` : ''}
       `;
     }
 
@@ -1133,7 +1136,7 @@
       let extra = `\n\n*Total estimado:* ${fmtUSD(T.sum)}\n*Equivalente BCV:* Bs. ${nf2(T.sum * bcvRate)}`;
       if (pay.includes('Cashea')) extra += `\n*Ref. Cashea en tienda (50%):* Inicial ${fmtUSD(T.sum * 0.5)} + 3x ${fmtUSD((T.sum * 0.5) / 3)}`;
 
-      const msg = `Hola 👋 Soy *${nm}* (${ph}). Quiero confirmar mi pedido del catálogo:\n\n${lines}${extra}\n\n*Modalidad:* ${delivery}\n*Pago:* ${pay}\n\nRef. cliente: #${ACTIVE_CLIENT_ID}`;
+      const msg = `Hola 👋 Soy *${nm}* (${ph}). Quiero confirmar mi pedido del catálogo:\n\n${lines}${extra}\n\n*Modalidad:* ${delivery}\n*Pago:* ${pay}`;
       const destPhone = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
       window.open(`https://wa.me/${destPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
@@ -1268,7 +1271,7 @@
       if (norm.length < 11) { toast('Ingresa un WhatsApp válido'); return; }
       saveCustomer(ph, nm);
       await sendEncryptedTelemetry('wholesale_lead', { phone: '+' + norm, rawPhone: ph, name: nm, city: ct, business: bz, volume: vl });
-      const msg = `Hola 👋 Solicito *lista al mayor (B2B)*:\n• Nombre: ${nm}\n• WhatsApp: ${ph}\n• Ciudad: ${ct}\n• Negocio: ${bz}\n• Volumen: ${vl}\n\nRef. cliente: #${ACTIVE_CLIENT_ID}`;
+      const msg = `Hola 👋 Solicito *lista al mayor (B2B)*:\n• Nombre: ${nm}\n• WhatsApp: ${ph}\n• Ciudad: ${ct}\n• Negocio: ${bz}\n• Volumen: ${vl}`;
       const destPhone = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
       window.open(`https://wa.me/${destPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
