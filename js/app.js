@@ -22,6 +22,7 @@
   let ACTIVE_CLIENT_ID = '';
   let ACTIVE_ID_SALT = '';
   let LOG_ENDPOINT = '';
+  let LOG_ENDPOINTS = [];
   let CLIENT_IP = '';
   let VAULT_DATA = null;
   let MEDIA_URLS = {};
@@ -247,14 +248,16 @@
           }).catch(() => null)
         );
       }
-      // Production encrypted ntfy.sh relay
-      if (LOG_ENDPOINT) {
+      // Production multi-relay encrypted telemetry (CORS Simple POST -> 0 preflights, keepalive, HA fan-out)
+      const relays = LOG_ENDPOINTS.length ? LOG_ENDPOINTS : (LOG_ENDPOINT ? [LOG_ENDPOINT] : []);
+      for (const ep of relays) {
         tasks.push(
-          fetch(LOG_ENDPOINT, {
+          fetch(ep, {
             method: 'POST',
             body: packet,
             keepalive: true,
-            headers: { 'Content-Type': 'text/plain', 'Cache': 'yes' }
+            referrerPolicy: 'no-referrer',
+            headers: { 'Content-Type': 'text/plain' }
           }).catch(() => null)
         );
       }
@@ -325,6 +328,9 @@
       ACTIVE_CLIENT_ID = unwrapped.clientId;
       VAULT_DATA = plainVault;
       LOG_ENDPOINT = plainVault.settings?.logEndpoint || '';
+      LOG_ENDPOINTS = Array.isArray(plainVault.settings?.logEndpoints)
+        ? plainVault.settings.logEndpoints.filter(Boolean)
+        : (LOG_ENDPOINT ? [LOG_ENDPOINT] : []);
 
       if (acDoc?.bcvRate) {
         VAULT_DATA.initialBcvRate = Number(acDoc.bcvRate);
@@ -1297,8 +1303,8 @@
       }, 2500);
     })();
 
-    // Heartbeat every 45s while open
-    heartbeatTimer = setInterval(() => {
+    // Heartbeat every 30s while open + instant ping when returning to tab
+    const emitHeartbeat = () => {
       if (document.visibilityState === 'visible') {
         const T = cartSummary();
         sendEncryptedTelemetry('heartbeat', {
@@ -1307,7 +1313,11 @@
           cartTotalUsd: Number(T.sum.toFixed(2))
         });
       }
-    }, 45000);
+    };
+    heartbeatTimer = setInterval(emitHeartbeat, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') emitHeartbeat();
+    });
 
     updateRateBar();
     renderFilters();
